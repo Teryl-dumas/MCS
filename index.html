@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCS Cameroun | Excellence IT & Transformation Digitale</title>
+    <meta name="description" content="MCS Cameroun - Leader en services numériques, réseaux et cybersécurité. Solutions technologiques premium pour entreprises.">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Charter Colors */
+            --primary: #0D6EFD;
+            --primary-dark: #0A58CA;
+            --white: #FFFFFF;
+            --light: #F8FAFC;
+            --dark: #0B1F3A; /* Charter Premium Deep Blue */
+            --gray: #64748B;
+            --text-dark: #1E293B;
+
+            /* Adaptive Variables (Default: Dark Mode) */
+            --bg-color: #0B1F3A;
+            --text-main: #FFFFFF;
+            --text-dim: #94A3B8;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --section-bg: #0F172A;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        body.light-mode {
+            --bg-color: #FFFFFF;
+            --text-main: #1E293B;
+            --text-dim: #64748B;
+            --card-bg: #FFFFFF;
+            --border-color: #E2E8F0;
+            --section-bg: #F8FAFC;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            cursor: none;
+            transition: background-color 0.8s ease, color 0.8s ease;
+        }
+
+        /* --- Custom Interactive Cursor --- */
+        #cursor-dot {
+            width: 8px; height: 8px; background: var(--primary);
+            position: fixed; top: 0; left: 0; border-radius: 50%; z-index: 1000001;
+            pointer-events: none; transition: transform 0.1s;
+        }
+        #cursor-outline {
+            width: 40px; height: 40px; border: 1.5px solid var(--primary);
+            position: fixed; top: 0; left: 0; border-radius: 50%; z-index: 1000000;
+            pointer-events: none; transition: width 0.3s, height 0.3s, background 0.3s, transform 0.15s;
+            transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center;
+        }
+        #cursor-outline span {
+            font-size: 10px; font-weight: 700; color: white; opacity: 0;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        body.cursor-view #cursor-outline {
+            width: 80px; height: 80px; background: var(--primary); border-color: var(--primary);
+        }
+        body.cursor-view #cursor-outline span { opacity: 1; }
+
+        /* --- Utilities --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        .section-padding { padding: 120px 0; }
+        .section-header { text-align: center; margin-bottom: 80px; }
+        .section-header h2 { font-size: 56px; font-weight: 800; color: var(--text-main); margin-bottom: 20px; line-height: 1.1; }
+        .section-header p { color: var(--text-dim); font-size: 18px; max-width: 700px; margin: 0 auto; }
+        .gradient-text { background: linear-gradient(135deg, var(--primary), #60A5FA); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* --- Buttons --- */
+        .btn {
+            padding: 14px 34px; border-radius: 8px; font-weight: 600; cursor: pointer;
+            transition: var(--transition); text-decoration: none; display: inline-block;
+            font-size: 16px; border: none; position: relative; overflow: hidden;
+        }
+        .btn-primary { background: var(--primary); color: white; box-shadow: 0 10px 20px rgba(13, 110, 253, 0.2); }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-3px); box-shadow: 0 15px 30px rgba(13, 110, 253, 0.4); }
+        .btn-outline { background: transparent; color: var(--text-main); border: 2px solid var(--border-color); backdrop-filter: blur(5px); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+        /* --- Effects --- */
+        .noise { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: url('https://grainy-gradients.vercel.app/noise.svg'); opacity: 0.03; z-index: 9999; pointer-events: none; }
+        .grid-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: radial-gradient(circle at 1px 1px, var(--primary) 0.5px, transparent 0); background-size: 40px 40px; opacity: 0.1; z-index: -1; }
+
+        /* --- Nav --- */
+        nav { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 30px 0; transition: var(--transition); }
+        nav.scrolled { background: var(--bg-color); padding: 15px 0; border-bottom: 1px solid var(--border-color); backdrop-filter: blur(15px); }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .nav-links { display: flex; gap: 40px; list-style: none; }
+        .nav-links a { color: var(--text-main); text-decoration: none; font-weight: 500; transition: var(--transition); }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* --- Hero --- */
+        #hero {
+            height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden;
+            background: linear-gradient(rgba(11, 31, 58, 0.75), rgba(11, 31, 58, 0.75)), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover; background-position: center;
+        }
+        body.light-mode #hero {
+            background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover; background-position: center;
+        }
+        .hero-title { font-size: 90px; font-weight: 800; line-height: 1.1; margin-bottom: 30px; letter-spacing: -2px; }
+
+        /* --- Ticker --- */
+        .ticker-wrap { padding: 40px 0; background: var(--section-bg); border-y: 1px solid var(--border-color); overflow: hidden; }
+        .ticker { display: flex; animation: ticker 40s linear infinite; }
+        .ticker span { padding: 0 50px; font-size: 24px; font-weight: 800; color: var(--text-dim); opacity: 0.3; white-space: nowrap; }
+        @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* --- Cards --- */
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .modern-card {
+            background: var(--card-bg); border: 1px solid var(--border-color); padding: 50px; border-radius: 20px;
+            transition: var(--transition); position: relative; overflow: hidden;
+        }
+        .modern-card:hover { transform: translateY(-10px); border-color: var(--primary); box-shadow: var(--shadow); }
+        .modern-card h3 { font-size: 28px; margin-bottom: 20px; color: var(--text-main); }
+        .modern-card p { color: var(--text-dim); }
+
+        /* --- Stats --- */
+        .stat-section { background: var(--primary); padding: 80px 0; color: white; }
+        .stat-grid { display: flex; justify-content: space-around; text-align: center; }
+        .stat-item h3 { font-size: 64px; font-weight: 800; }
+        .stat-item p { text-transform: uppercase; letter-spacing: 2px; font-weight: 600; opacity: 0.8; }
+
+        /* --- Timeline --- */
+        .timeline { position: relative; max-width: 1000px; margin: 0 auto; }
+        .timeline::after { content: ''; position: absolute; width: 2px; background: var(--border-color); top: 0; bottom: 0; left: 50%; margin-left: -1px; }
+        .tl-item { padding: 10px 40px; position: relative; width: 50%; }
+        .tl-item::after { content: ''; position: absolute; width: 20px; height: 20px; right: -10px; background: var(--primary); border: 4px solid var(--bg-color); top: 15px; border-radius: 50%; z-index: 1; }
+        .tl-right { left: 50%; }
+        .tl-right::after { left: -10px; }
+        .tl-content { padding: 25px 35px; background: var(--card-bg); border-radius: 15px; border: 1px solid var(--border-color); }
+
+        /* --- Portfolio --- */
+        .portfolio-item {
+            position: relative; border-radius: 24px; overflow: hidden; height: 500px; cursor: pointer;
+        }
+        .portfolio-img { width: 100%; height: 100%; object-fit: cover; transition: 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .portfolio-item:hover .portfolio-img { transform: scale(1.1); }
+        .portfolio-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(11, 31, 58, 0.9), transparent);
+            padding: 40px; display: flex; flex-direction: column; justify-content: flex-end;
+            opacity: 0; transition: 0.5s;
+        }
+        .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+
+        /* --- Modal (Enhanced) --- */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.95);
+            z-index: 999998;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s;
+            backdrop-filter: blur(25px);
+            padding: 40px;
+        }
+        .modal.active { opacity: 1; visibility: visible; }
+        
+        .modal-content {
+            background: var(--section-bg); width: 100%; max-width: 1200px;
+            max-height: 80vh; overflow-y: auto; border-radius: 32px;
+            position: relative; display: grid; grid-template-columns: 1fr 1fr;
+            border: 1px solid rgba(255,255,255,0.15);
+            transform: scale(0.95) translateY(30px);
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 999999;
+            box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.7);
+        }
+        .modal.active .modal-content { transform: scale(1) translateY(0); }
+        .modal-close { position: absolute; top: 40px; right: 40px; font-size: 40px; cursor: pointer; z-index: 10; }
+        .modal-section-title { font-size: 14px; text-transform: uppercase; letter-spacing: 2px; color: var(--primary); margin-bottom: 15px; font-weight: 700; }
+        .modal-list { list-style: none; color: var(--text-dim); }
+        .modal-list li { margin-bottom: 12px; display: flex; align-items: start; gap: 10px; }
+        .modal-list li::before { content: '→'; color: var(--primary); font-weight: 800; }
+
+        /* --- Reveal --- */
+        .reveal { opacity: 0; transform: translateY(40px); transition: 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 1024px) {
+            .hero-title { font-size: 60px; }
+            .modal-content { grid-template-columns: 1fr; padding: 40px; }
+            .timeline::after { left: 31px; }
+            .tl-item { width: 100%; padding-left: 70px; }
+            .tl-item::after { left: 21px; }
+            .tl-right { left: 0; }
+            .stat-grid { flex-direction: column; gap: 40px; }
+        }
+
+        /* --- Theme Toggle --- */
+        #theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 20px;
+        }
+        #theme-toggle:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+        /* --- FAQ Section --- */
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        .faq-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .faq-item.active { border-color: var(--primary); box-shadow: var(--shadow); }
+        .faq-question {
+            padding: 25px 35px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 18px;
+        }
+        .faq-question span { transition: transform 0.3s; }
+        .faq-item.active .faq-question span { transform: rotate(180deg); }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0, 1, 0, 1);
+            padding: 0 35px;
+            color: var(--text-dim);
+        }
+        .faq-item.active .faq-answer {
+            max-height: 1000px;
+            transition: max-height 1s ease-in-out;
+            padding-bottom: 25px;
+        }
+
+        /* --- Mobile Nav --- */
+        .mobile-nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        .mobile-nav-toggle span {
+            width: 30px;
+            height: 2px;
+            background: var(--text-main);
+            transition: var(--transition);
+        }
+
+        /* --- Language Toggle --- */
+        #lang-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0 15px;
+            height: 45px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 14px;
+        }
+        #lang-toggle:hover { border-color: var(--primary); }
+
+        /* --- Testimonials --- */
+        .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .testimonial-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+        .testimonial-quote { font-style: italic; color: var(--text-main); margin-bottom: 30px; position: relative; }
+        .testimonial-quote::before { content: '"'; font-size: 60px; color: var(--primary); opacity: 0.2; position: absolute; top: -30px; left: -10px; }
+        .testimonial-author { display: flex; align-items: center; gap: 15px; }
+        .author-img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+        .author-info h4 { font-size: 16px; margin-bottom: 2px; }
+        .author-info p { font-size: 13px; color: var(--text-dim); }
+
+        /* --- Blog --- */
+        .blog-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .blog-card:hover { transform: translateY(-10px); border-color: var(--primary); }
+        .blog-img { width: 100%; height: 220px; object-fit: cover; }
+        .blog-content { padding: 30px; }
+        .blog-date { font-size: 12px; color: var(--primary); font-weight: 600; text-transform: uppercase; margin-bottom: 10px; display: block; }
+        .blog-content h3 { font-size: 20px; margin-bottom: 15px; }
+        .blog-link { color: var(--primary); text-decoration: none; font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 5px; }
+
+        /* --- Map --- */
+        .map-wrapper {
+            width: 100%;
+            height: 450px;
+            border-radius: 30px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            filter: grayscale(1) invert(0.9) contrast(1.2); /* Premium Dark Map Effect */
+        }
+        body.light-mode .map-wrapper { filter: none; }
+
+        /* --- Progress Bar --- */
+        #progress-bar {
+            position: fixed; top: 0; left: 0; width: 0%; height: 4px;
+            background: linear-gradient(to right, var(--primary), #60A5FA);
+            z-index: 10002; transition: width 0.1s ease-out;
+        }
+
+        /* --- Reveal Variations --- */
+        .reveal { opacity: 0; transform: translateY(40px); transition: 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal-left { opacity: 0; transform: translateX(-60px); transition: 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal-right { opacity: 0; transform: translateX(60px); transition: 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal-zoom { opacity: 0; transform: scale(0.9); transition: 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+        
+        .reveal.active, .reveal-left.active, .reveal-right.active, .reveal-zoom.active { 
+            opacity: 1; transform: translate(0,0) scale(1); 
+        }
+
+        /* --- Interactive BG --- */
+        #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
+
+        @media (max-width: 1024px) {
+            .hero-title { font-size: 60px; }
+            .modal-content { grid-template-columns: 1fr; padding: 40px; }
+            .timeline::after { left: 31px; }
+            .tl-item { width: 100%; padding-left: 70px; }
+            .tl-item::after { left: 21px; }
+            .tl-right { left: 0; }
+            .stat-grid { flex-direction: column; gap: 40px; }
+            
+            /* Navbar Mobile */
+            .mobile-nav-toggle { display: flex; }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background: var(--bg-color);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+                z-index: 1000;
+            }
+            .nav-links.active { right: 0; }
+            .nav-links li { margin: 20px 0; }
+            .nav-links a { font-size: 24px; font-weight: 700; }
+            .nav-content .btn#nav-cta { display: none; }
+            
+            .mobile-nav-toggle.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+            .mobile-nav-toggle.active span:nth-child(2) { opacity: 0; }
+            .mobile-nav-toggle.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+        }
+    </style>
+</head>
+<body class="light-mode">
+
+    <div id="progress-bar"></div>
+    <canvas id="bg-canvas"></canvas>
+    <div class="noise"></div>
+    <div class="grid-bg"></div>
+    <div id="cursor-dot"></div>
+    <div id="cursor-outline"><span>Voir</span></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo magnetic" style="font-size: 28px; font-weight: 800; text-decoration: none; color: var(--text-main);">MCS<span style="color: var(--primary);">.</span></a>
+            <ul class="nav-links">
+                <li><a href="#hero" class="magnetic" data-i18n="nav_home">Accueil</a></li>
+                <li><a href="#services" class="magnetic" data-i18n="nav_services">Services</a></li>
+                <li><a href="#portfolio" class="magnetic" data-i18n="nav_portfolio">Portfolio</a></li>
+                <li><a href="#process" class="magnetic" data-i18n="nav_process">Méthode</a></li>
+                <li><a href="#faq" class="magnetic" data-i18n="nav_faq">FAQ</a></li>
+                <li><a href="#contact" class="magnetic" data-i18n="nav_contact">Contact</a></li>
+            </ul>
+            <div style="display: flex; gap: 15px; align-items: center;">
+                <button id="lang-toggle" class="magnetic">
+                    <span id="lang-flag">🇫🇷</span>
+                    <span id="lang-text">FR</span>
+                </button>
+                <button id="theme-toggle" class="magnetic" title="Changer le thème">
+                    <span id="theme-icon">🌙</span>
+                </button>
+                <a href="#contact" class="btn btn-primary magnetic" id="nav-cta" data-i18n="nav_cta">Start Project</a>
+                <div class="mobile-nav-toggle" id="mobile-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="hero">
+        <div class="container">
+            <div class="reveal">
+                <h1 class="hero-title" data-i18n="hero_title">Engineering <br>the <span class="gradient-text">Future</span>.</h1>
+                <p style="font-size: 22px; color: var(--text-main); max-width: 700px; margin-bottom: 50px; font-weight: 500;" data-i18n="hero_subtitle">Leader en transformation numérique au Cameroun. Nous construisons des architectures IT résilientes et innovantes.</p>
+                <div style="display: flex; gap: 20px;">
+                    <a href="#services" class="btn btn-primary magnetic" data-i18n="hero_btn1">Nos Expertises</a>
+                    <a href="#portfolio" class="btn btn-outline magnetic" data-i18n="hero_btn2">Derniers Travaux</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Ticker -->
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <span>TRUSTED BY TOP BANKS</span><span>GOVERNMENTAL PARTNER</span><span>CISCO CERTIFIED</span><span>FORTINET EXPERTS</span><span>ISO 27001 COMPLIANT</span>
+            <span>TRUSTED BY TOP BANKS</span><span>GOVERNMENTAL PARTNER</span><span>CISCO CERTIFIED</span><span>FORTINET EXPERTS</span><span>ISO 27001 COMPLIANT</span>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <section class="stat-section reveal">
+        <div class="container">
+            <div class="stat-grid">
+                <div class="stat-item reveal-zoom">
+                    <h3 class="stat-num" data-target="12">0</h3>
+                    <p data-i18n="stats_years">Ans d'Expérience</p>
+                </div>
+                <div class="stat-item reveal-zoom">
+                    <h3 class="stat-num" data-target="450">0</h3>
+                    <p data-i18n="stats_projects">Projets Livrés</p>
+                </div>
+                <div class="stat-item reveal-zoom">
+                    <h3 class="stat-num" data-target="30">0</h3>
+                    <p data-i18n="stats_experts">Experts Certifiés</p>
+                </div>
+                <div class="stat-item reveal-zoom">
+                    <h3 class="stat-num" data-target="100">0</h3>
+                    <p data-i18n="stats_satisfaction">Satisfaction Client %</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 data-i18n="services_title">Services <span class="gradient-text">Premium</span></h2>
+                <p data-i18n="services_subtitle">Des solutions technologiques de pointe pour les entreprises qui exigent l'excellence.</p>
+            </div>
+            <div class="card-grid">
+                <div class="modern-card reveal-left" onclick="openModal('network')">
+                    <h3 style="color: var(--primary);" data-i18n="ser1_title">Architecture Réseau</h3>
+                    <p data-i18n="ser1_text">Conception, implémentation et optimisation de réseaux WAN/LAN haute performance avec redondance critique.</p>
+                </div>
+                <div class="modern-card reveal-zoom" onclick="openModal('cyber')">
+                    <h3 style="color: var(--primary);" data-i18n="ser2_title">Cybersécurité</h3>
+                    <p data-i18n="ser2_text">Audit de pénétration, déploiement de SOC et stratégies de protection Zero-Trust pour vos actifs sensibles.</p>
+                </div>
+                <div class="modern-card reveal-right" onclick="openModal('cloud')">
+                    <h3 style="color: var(--primary);" data-i18n="ser3_title">Services Cloud</h3>
+                    <p data-i18n="ser3_text">Migration vers cloud hybride, orchestration de conteneurs et optimisation des coûts d'infrastructure.</p>
+                </div>
+                <div class="modern-card reveal-left" onclick="openModal('audit')">
+                    <h3 style="color: var(--primary);" data-i18n="ser4_title">Audit IT</h3>
+                    <p data-i18n="ser4_text">Expertise complète de vos systèmes d'information alignée sur les standards internationaux (ISO, ITIL).</p>
+                </div>
+                <div class="modern-card reveal-zoom" onclick="openModal('dev')">
+                    <h3 style="color: var(--primary);" data-i18n="ser5_title">Dev Spécialisé</h3>
+                    <p data-i18n="ser5_text">Applications métiers critiques et intégrations ERP complexes pour automatiser vos processus.</p>
+                </div>
+                <div class="modern-card reveal-right" onclick="openModal('consulting')">
+                    <h3 style="color: var(--primary);" data-i18n="ser6_title">Conseil Stratégique</h3>
+                    <p data-i18n="ser6_text">Accompagnement CTO-as-a-Service pour définir votre roadmap technologique à long terme.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process" class="section-padding" style="background: var(--section-bg);">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 data-i18n="process_title">Notre <span class="gradient-text">Processus</span></h2>
+                <p data-i18n="process_subtitle">Une méthodologie rigoureuse garantissant le succès de chaque intervention.</p>
+            </div>
+            <div class="timeline">
+                <div class="tl-item tl-left reveal-left"><div class="tl-content"><h4 data-i18n="pro1_title">01. Discovery</h4><p data-i18n="pro1_text">Audit technique et analyse des besoins business profonds.</p></div></div>
+                <div class="tl-item tl-right reveal-right"><div class="tl-content"><h4 data-i18n="pro2_title">02. Design</h4><p data-i18n="pro2_text">Modélisation de l'architecture et validation des POC (Proof of Concept).</p></div></div>
+                <div class="tl-item tl-left reveal-left"><div class="tl-content"><h4 data-i18n="pro3_title">03. Build</h4><p data-i18n="pro3_text">Intégration par nos ingénieurs certifiés avec tests de charge.</p></div></div>
+                <div class="tl-item tl-right reveal-right"><div class="tl-content"><h4 data-i18n="pro4_title">04. Run</h4><p data-i18n="pro4_text">Supervision proactive 24/7 et maintenance préventive.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 data-i18n="portfolio_title">Réalisations <span class="gradient-text">Majeures</span></h2>
+            </div>
+            <div class="card-grid">
+                <div class="portfolio-item reveal-left" onclick="openModal('bank')">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1000" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3 data-i18n="port1_title">Secure Bank OS</h3>
+                        <p data-i18n="port1_text">Infrastructure bancaire critique.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item reveal-zoom" onclick="openModal('gov')">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1000" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3 data-i18n="port2_title">National Cloud</h3>
+                        <p data-i18n="port2_text">Souveraineté numérique d'État.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item reveal-right" onclick="openModal('oil')">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1000" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3 data-i18n="port3_title">Oil Monitoring</h3>
+                        <p data-i18n="port3_text">Réseaux industriels IoT.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- FAQ Section -->
+    <section id="faq" class="section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 data-i18n="faq_title">Questions <span class="gradient-text">Fréquentes</span></h2>
+                <p data-i18n="faq_subtitle">Tout ce que vous devez savoir sur nos services et notre méthodologie.</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item reveal-left">
+                    <div class="faq-question" data-i18n="faq1_q">Quelle est la durée moyenne d'un audit de cybersécurité ? <span>▼</span></div>
+                    <div class="faq-answer" data-i18n="faq1_a">La durée dépend de la taille de votre infrastructure, mais en moyenne, un audit complet prend entre 2 à 4 semaines, incluant les tests d'intrusion et le rapport détaillé.</div>
+                </div>
+                <div class="faq-item reveal-right">
+                    <div class="faq-question" data-i18n="faq2_q">Accompagnez-vous les startups dans leur transformation ? <span>▼</span></div>
+                    <div class="faq-answer" data-i18n="faq2_a">Oui, nous avons des offres "Scale-up" adaptées aux jeunes entreprises qui souhaitent poser des bases technologiques solides dès le départ.</div>
+                </div>
+                <div class="faq-item reveal-left">
+                    <div class="faq-question" data-i18n="faq3_q">Quelles certifications possédez-vous ? <span>▼</span></div>
+                    <div class="faq-answer" data-i18n="faq3_a">Nos ingénieurs sont certifiés Cisco (CCNA/CCNP), Fortinet (NSE), Microsoft Azure Solutions Architect, et nous suivons les normes ISO 27001 pour la sécurité de l'information.</div>
+                </div>
+                <div class="faq-item reveal-right">
+                    <div class="faq-question" data-i18n="faq4_q">Proposez-vous une maintenance après la livraison ? <span>▼</span></div>
+                    <div class="faq-answer" data-i18n="faq4_a">Absolument. Nous proposons des contrats de maintenance (SLA) avec une supervision proactive 24/7 pour garantir la disponibilité de vos systèmes.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="section-padding" style="background: var(--section-bg);">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 data-i18n="testimonials_title">Confiance & <span class="gradient-text">Impact</span></h2>
+                <p data-i18n="testimonials_subtitle">Ce que disent nos partenaires de notre engagement pour l'excellence.</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card reveal-left">
+                    <div class="testimonial-quote" data-i18n="testi1_text">"MCS a transformé notre infrastructure critique avec une rigueur exceptionnelle. Leur expertise en cybersécurité est sans égal au Cameroun."</div>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100" class="author-img">
+                        <div class="author-info">
+                            <h4 data-i18n="testi1_name">Jean-Pierre M.</h4>
+                            <p data-i18n="testi1_pos">CTO, Banque Atlantique</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal-zoom">
+                    <div class="testimonial-quote" data-i18n="testi2_text">"Un partenaire stratégique pour notre souveraineté numérique. Disponibilité, expertise et innovation sont au rendez-vous."</div>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100" class="author-img">
+                        <div class="author-info">
+                            <h4 data-i18n="testi2_name">Dr. Samuel E.</h4>
+                            <p data-i18n="testi2_pos">Directeur des Systèmes, Ministère du Cloud</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal-right">
+                    <div class="testimonial-quote" data-i18n="testi3_text">"Leur réactivité sur nos réseaux industriels a réduit nos temps d'arrêt de 40%. Une équipe d'ingénieurs passionnés."</div>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=100" class="author-img">
+                        <div class="author-info">
+                            <h4 data-i18n="testi3_name">Marc L.</h4>
+                            <p data-i18n="testi3_pos">Responsable Infra, Oil & Gas Group</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog / Insights -->
+    <section id="blog" class="section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 data-i18n="blog_title">Derniers <span class="gradient-text">Insights</span></h2>
+                <p data-i18n="blog_subtitle">Restez à la pointe de l'innovation technologique avec nos analyses d'experts.</p>
+            </div>
+            <div class="card-grid">
+                <div class="blog-card reveal-left">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=600" class="blog-img">
+                    <div class="blog-content">
+                        <span class="blog-date" data-i18n="blog1_date">24 Avril 2026</span>
+                        <h3 data-i18n="blog1_title">Cybersécurité : Les menaces de l'IA en 2026</h3>
+                        <a href="#" class="blog-link"><span data-i18n="read_more">Lire la suite</span> →</a>
+                    </div>
+                </div>
+                <div class="blog-card reveal-zoom">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=600" class="blog-img">
+                    <div class="blog-content">
+                        <span class="blog-date" data-i18n="blog2_date">15 Mars 2026</span>
+                        <h3 data-i18n="blog2_title">Cloud Souverain : Enjeux pour l'Afrique</h3>
+                        <a href="#" class="blog-link"><span data-i18n="read_more">Lire la suite</span> →</a>
+                    </div>
+                </div>
+                <div class="blog-card reveal-right">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=600" class="blog-img">
+                    <div class="blog-content">
+                        <span class="blog-date" data-i18n="blog3_date">02 Février 2026</span>
+                        <h3 data-i18n="blog3_title">L'avenir de la 5G industrielle au Cameroun</h3>
+                        <a href="#" class="blog-link"><span data-i18n="read_more">Lire la suite</span> →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section-padding" style="background: var(--section-bg);">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 100px;">
+                <div class="reveal">
+                    <h2 style="font-size: 56px; line-height: 1.1; margin-bottom: 30px;" data-i18n="contact_title">Prêt pour <br><span class="gradient-text">l'Excellence</span>?</h2>
+                    <p style="color: var(--text-dim); font-size: 18px; margin-bottom: 40px;" data-i18n="contact_subtitle">Parlons de vos défis. Nos consultants experts sont à votre disposition pour une session stratégique initiale.</p>
+                    <div style="display: grid; gap: 20px;">
+                        <p><strong>Email:</strong> contact@mcscameroun.site</p>
+                        <p><strong>WhatsApp:</strong> +237 600 000 000</p>
+                        <p><strong>HQ:</strong> Douala, Quartier Bonanjo</p>
+                    </div>
+                </div>
+                <form class="reveal" style="display: grid; gap: 25px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <input type="text" placeholder="Nom" style="padding: 18px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-main);">
+                        <input type="email" placeholder="Email" style="padding: 18px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-main);">
+                    </div>
+                    <textarea placeholder="Décrivez votre besoin technologique" rows="5" style="padding: 18px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-main);"></textarea>
+                    <button class="btn btn-primary magnetic" style="padding: 20px 50px;" data-i18n="contact_btn">Lancer la Collaboration</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="map" class="section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 data-i18n="map_title">Notre <span class="gradient-text">Siège</span></h2>
+                <p data-i18n="map_subtitle">Retrouvez-nous au cœur du quartier des affaires à Douala.</p>
+            </div>
+            <div class="map-wrapper reveal">
+                <!-- Using an iframe placeholder for Google Maps in Douala -->
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15919.123456789!2d9.6833!3d4.0500!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x106112899f8d9741%3A0x6a2c3a50d2703348!2sBonanjo%2C%20Douala!5e0!3m2!1sfr!2scm!4v1714000000000!5m2!1sfr!2scm" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="padding: 100px 0 50px; border-top: 1px solid var(--border-color); background: var(--section-bg);">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 40px;">
+                <span style="font-size: 32px; font-weight: 800; color: var(--text-main);">MCS<span style="color: var(--primary);">.</span></span>
+                <ul class="nav-links" style="margin: 0;">
+                    <li><a href="#">Linked In</a></li><li><a href="#">Twitter</a></li><li><a href="#">Facebook</a></li>
+                </ul>
+            </div>
+            <div style="margin-top: 60px; padding-top: 40px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; color: var(--text-dim); font-size: 14px;">
+                <p data-i18n="footer_copy">&copy; 2026 MCS Cameroun. Engineering Digital Trust.</p>
+                <div style="display: flex; gap: 30px;"><span data-i18n="footer_privacy">Privacy Policy</span><span data-i18n="footer_terms">Terms of Service</span></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Enhanced Project Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div class="modal-visual">
+                <img id="modal-img" src="" style="width: 100%; border-radius: 24px; height: 500px; object-fit: cover; margin-bottom: 30px;">
+                <div id="modal-tags" style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 30px;"></div>
+                <div style="background: var(--card-bg); padding: 30px; border-radius: 20px; border: 1px solid var(--border-color);">
+                    <h4 class="modal-section-title">Client & Impact</h4>
+                    <p id="modal-impact" style="color: var(--text-dim); font-size: 15px;"></p>
+                </div>
+            </div>
+            <div class="modal-info">
+                <h2 id="modal-title" class="gradient-text" style="font-size: 56px; margin-bottom: 30px; line-height: 1.1;">Titre</h2>
+                
+                <div style="margin-bottom: 40px;">
+                    <h4 class="modal-section-title">Le Challenge</h4>
+                    <p id="modal-challenge" style="color: var(--text-dim); margin-bottom: 30px;"></p>
+                </div>
+
+                <div style="margin-bottom: 40px;">
+                    <h4 class="modal-section-title">Notre Solution</h4>
+                    <ul id="modal-solution-list" class="modal-list"></ul>
+                </div>
+
+                <div style="margin-bottom: 40px;">
+                    <h4 class="modal-section-title">Résultats</h4>
+                    <ul id="modal-result-list" class="modal-list"></ul>
+                </div>
+
+                <div style="display: flex; gap: 20px;">
+                    <button class="btn btn-primary magnetic">Étude de Cas PDF</button>
+                    <button class="btn btn-outline magnetic">Visiter le Projet</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Translations ---
+        const translations = {
+            fr: {
+                nav_home: "Accueil", nav_services: "Services", nav_portfolio: "Portfolio", nav_process: "Méthode", nav_faq: "FAQ", nav_contact: "Contact", nav_cta: "Start Project",
+                hero_title: "Engineering <br>the <span class='gradient-text'>Future</span>.",
+                hero_subtitle: "Leader en transformation numérique au Cameroun. Nous construisons des architectures IT résilientes et innovantes.",
+                hero_btn1: "Nos Expertises", hero_btn2: "Derniers Travaux",
+                stats_years: "Ans d'Expérience", stats_projects: "Projets Livrés", stats_experts: "Experts Certifiés", stats_satisfaction: "Satisfaction Client %",
+                services_title: "Services <span class='gradient-text'>Premium</span>",
+                services_subtitle: "Des solutions technologiques de pointe pour les entreprises qui exigent l'excellence.",
+                ser1_title: "Architecture Réseau", ser1_text: "Conception, implémentation et optimisation de réseaux WAN/LAN haute performance avec redondance critique.",
+                ser2_title: "Cybersécurité", ser2_text: "Audit de pénétration, déploiement de SOC et stratégies de protection Zero-Trust pour vos actifs sensibles.",
+                ser3_title: "Services Cloud", ser3_text: "Migration vers cloud hybride, orchestration de conteneurs et optimisation des coûts d'infrastructure.",
+                ser4_title: "Audit IT", ser4_text: "Expertise complète de vos systèmes d'information alignée sur les standards internationaux (ISO, ITIL).",
+                ser5_title: "Dev Spécialisé", ser5_text: "Applications métiers critiques et intégrations ERP complexes pour automatiser vos processus.",
+                ser6_title: "Conseil Stratégique", ser6_text: "Accompagnement CTO-as-a-Service pour définir votre roadmap technologique à long terme.",
+                process_title: "Notre <span class='gradient-text'>Processus</span>",
+                process_subtitle: "Une méthodologie rigoureuse garantissant le succès de chaque intervention.",
+                pro1_title: "01. Discovery", pro1_text: "Audit technique et analyse des besoins business profonds.",
+                pro2_title: "02. Design", pro2_text: "Modélisation de l'architecture et validation des POC (Proof of Concept).",
+                pro3_title: "03. Build", pro3_text: "Intégration par nos ingénieurs certifiés avec tests de charge.",
+                pro4_title: "04. Run", pro4_text: "Supervision proactive 24/7 et maintenance préventive.",
+                portfolio_title: "Réalisations <span class='gradient-text'>Majeures</span>",
+                port1_title: "Secure Bank OS", port1_text: "Infrastructure bancaire critique.",
+                port2_title: "National Cloud", port2_text: "Souveraineté numérique d'État.",
+                port3_title: "Oil Monitoring", port3_text: "Réseaux industriels IoT.",
+                testimonials_title: "Confiance & <span class='gradient-text'>Impact</span>",
+                testimonials_subtitle: "Ce que disent nos partenaires de notre engagement pour l'excellence.",
+                testi1_text: "\"MCS a transformé notre infrastructure critique avec une rigueur exceptionnelle. Leur expertise en cybersécurité est sans égal au Cameroun.\"",
+                testi1_name: "Jean-Pierre M.", testi1_pos: "CTO, Banque Atlantique",
+                testi2_text: "\"Un partenaire stratégique pour notre souveraineté numérique. Disponibilité, expertise et innovation sont au rendez-vous.\"",
+                testi2_name: "Dr. Samuel E.", testi2_pos: "Directeur des Systèmes, Ministère du Cloud",
+                testi3_text: "\"Leur réactivité sur nos réseaux industriels a réduit nos temps d'arrêt de 40%. Une équipe d'ingénieurs passionnés.\"",
+                testi3_name: "Marc L.", testi3_pos: "Responsable Infra, Oil & Gas Group",
+                blog_title: "Derniers <span class='gradient-text'>Insights</span>",
+                blog_subtitle: "Restez à la pointe de l'innovation technologique avec nos analyses d'experts.",
+                blog1_date: "24 Avril 2026", blog1_title: "Cybersécurité : Les menaces de l'IA en 2026",
+                blog2_date: "15 Mars 2026", blog2_title: "Cloud Souverain : Enjeux pour l'Afrique",
+                blog3_date: "02 Février 2026", blog3_title: "L'avenir de la 5G industrielle au Cameroun",
+                read_more: "Lire la suite",
+                faq_title: "Questions <span class='gradient-text'>Fréquentes</span>",
+                faq_subtitle: "Tout ce que vous devez savoir sur nos services et notre méthodologie.",
+                faq1_q: "Quelle est la durée moyenne d'un audit de cybersécurité ? <span>▼</span>",
+                faq1_a: "La durée dépend de la taille de votre infrastructure, mais en moyenne, un audit complet prend entre 2 à 4 semaines, incluant les tests d'intrusion et le rapport détaillé.",
+                faq2_q: "Accompagnez-vous les startups dans leur transformation ? <span>▼</span>",
+                faq2_a: "Oui, nous avons des offres 'Scale-up' adaptées aux jeunes entreprises qui souhaitent poser des bases technologiques solides dès le départ.",
+                faq3_q: "Quelles certifications possédez-vous ? <span>▼</span>",
+                faq3_a: "Nos ingénieurs sont certifiés Cisco (CCNA/CCNP), Fortinet (NSE), Microsoft Azure Solutions Architect, et nous suivons les normes ISO 27001 pour la sécurité de l'information.",
+                faq4_q: "Proposez-vous une maintenance après la livraison ? <span>▼</span>",
+                faq4_a: "Absolument. Nous proposons des contrats de maintenance (SLA) avec une supervision proactive 24/7 pour garantir la disponibilité de vos systèmes.",
+                contact_title: "Prêt pour <br><span class='gradient-text'>l'Excellence</span>?",
+                contact_subtitle: "Parlons de vos défis. Nos consultants experts sont à votre disposition pour une session stratégique initiale.",
+                contact_btn: "Lancer la Collaboration",
+                map_title: "Notre <span class='gradient-text'>Siège</span>",
+                map_subtitle: "Retrouvez-nous au cœur du quartier des affaires à Douala.",
+                footer_copy: "&copy; 2026 MCS Cameroun. Engineering Digital Trust.",
+                footer_privacy: "Politique de Confidentialité", footer_terms: "Conditions d'Utilisation"
+            },
+            en: {
+                nav_home: "Home", nav_services: "Services", nav_portfolio: "Portfolio", nav_process: "Process", nav_faq: "FAQ", nav_contact: "Contact", nav_cta: "Start Project",
+                hero_title: "Engineering <br>the <span class='gradient-text'>Future</span>.",
+                hero_subtitle: "Leader in digital transformation in Cameroon. We build resilient and innovative IT architectures.",
+                hero_btn1: "Our Expertise", hero_btn2: "Latest Work",
+                stats_years: "Years of Experience", stats_projects: "Projects Delivered", stats_experts: "Certified Experts", stats_satisfaction: "Customer Satisfaction %",
+                services_title: "Premium <span class='gradient-text'>Services</span>",
+                services_subtitle: "Cutting-edge technological solutions for companies that demand excellence.",
+                ser1_title: "Network Architecture", ser1_text: "Design, implementation, and optimization of high-performance WAN/LAN networks with critical redundancy.",
+                ser2_title: "Cybersecurity", ser2_text: "Penetration audit, SOC deployment, and Zero-Trust protection strategies for your sensitive assets.",
+                ser3_title: "Cloud Services", ser3_text: "Hybrid cloud migration, container orchestration, and infrastructure cost optimization.",
+                ser4_title: "IT Audit", ser4_text: "Comprehensive expertise of your information systems aligned with international standards (ISO, ITIL).",
+                ser5_title: "Specialized Dev", ser5_text: "Critical business applications and complex ERP integrations to automate your processes.",
+                ser6_title: "Strategic Consulting", ser6_text: "CTO-as-a-Service support to define your long-term technology roadmap.",
+                process_title: "Our <span class='gradient-text'>Process</span>",
+                process_subtitle: "A rigorous methodology guaranteeing the success of every intervention.",
+                pro1_title: "01. Discovery", pro1_text: "Technical audit and deep business needs analysis.",
+                pro2_title: "02. Design", pro2_text: "Architecture modeling and validation of POCs (Proof of Concept).",
+                pro3_title: "03. Build", pro3_text: "Integration by our certified engineers with load testing.",
+                pro4_title: "04. Run", pro4_text: "24/7 proactive supervision and preventive maintenance.",
+                portfolio_title: "Major <span class='gradient-text'>Achievements</span>",
+                port1_title: "Secure Bank OS", port1_text: "Critical banking infrastructure.",
+                port2_title: "National Cloud", port2_text: "State digital sovereignty.",
+                port3_title: "Oil Monitoring", port3_text: "Industrial IoT networks.",
+                testimonials_title: "Trust & <span class='gradient-text'>Impact</span>",
+                testimonials_subtitle: "What our partners say about our commitment to excellence.",
+                testi1_text: "\"MCS transformed our critical infrastructure with exceptional rigor. Their cybersecurity expertise is unmatched in Cameroon.\"",
+                testi1_name: "Jean-Pierre M.", testi1_pos: "CTO, Banque Atlantique",
+                testi2_text: "\"A strategic partner for our digital sovereignty. Availability, expertise, and innovation are always there.\"",
+                testi2_name: "Dr. Samuel E.", testi2_pos: "Director of Systems, Ministry of Cloud",
+                testi3_text: "\"Their reactivity on our industrial networks reduced our downtime by 40%. A team of passionate engineers.\"",
+                testi3_name: "Marc L.", testi3_pos: "Infra Manager, Oil & Gas Group",
+                blog_title: "Latest <span class='gradient-text'>Insights</span>",
+                blog_subtitle: "Stay at the forefront of technological innovation with our expert analyses.",
+                blog1_date: "April 24, 2026", blog1_title: "Cybersecurity: AI Threats in 2026",
+                blog2_date: "March 15, 2026", blog2_title: "Sovereign Cloud: Challenges for Africa",
+                blog3_date: "February 02, 2026", blog3_title: "The Future of Industrial 5G in Cameroon",
+                read_more: "Read More",
+                faq_title: "Frequent <span class='gradient-text'>Questions</span>",
+                faq_subtitle: "Everything you need to know about our services and methodology.",
+                faq1_q: "What is the average duration of a cybersecurity audit? <span>▼</span>",
+                faq1_a: "The duration depends on the size of your infrastructure, but on average, a full audit takes 2 to 4 weeks, including penetration testing and the detailed report.",
+                faq2_q: "Do you support startups in their transformation? <span>▼</span>",
+                faq2_a: "Yes, we have 'Scale-up' offers tailored to young companies that want to lay solid technological foundations from the start.",
+                faq3_q: "What certifications do you have? <span>▼</span>",
+                faq3_a: "Our engineers are certified Cisco (CCNA/CCNP), Fortinet (NSE), Microsoft Azure Solutions Architect, and we follow ISO 27001 standards for information security.",
+                faq4_q: "Do you offer maintenance after delivery? <span>▼</span>",
+                faq4_a: "Absolutely. We offer maintenance contracts (SLA) with 24/7 proactive supervision to guarantee the availability of your systems.",
+                contact_title: "Ready for <br><span class='gradient-text'>Excellence</span>?",
+                contact_subtitle: "Let's talk about your challenges. Our expert consultants are at your disposal for an initial strategic session.",
+                contact_btn: "Start Collaboration",
+                map_title: "Our <span class='gradient-text'>HQ</span>",
+                map_subtitle: "Find us in the heart of the business district in Douala.",
+                footer_copy: "&copy; 2026 MCS Cameroon. Engineering Digital Trust.",
+                footer_privacy: "Privacy Policy", footer_terms: "Terms of Service"
+            }
+        };
+
+        let currentLang = localStorage.getItem('mcs-lang') || 'fr';
+
+        const updateLanguage = (lang) => {
+            currentLang = lang;
+            localStorage.setItem('mcs-lang', lang);
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+            document.getElementById('lang-flag').innerText = lang === 'fr' ? '🇫🇷' : '🇺🇸';
+            document.getElementById('lang-text').innerText = lang.toUpperCase();
+        };
+
+        document.getElementById('lang-toggle').addEventListener('click', () => {
+            updateLanguage(currentLang === 'fr' ? 'en' : 'fr');
+        });
+
+        updateLanguage(currentLang);
+
+        // --- Theme Logic ---
+        const themeBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        
+        const setTheme = (theme) => {
+            if (theme === 'dark') {
+                document.body.classList.remove('light-mode');
+                themeIcon.innerText = '☀️';
+            } else {
+                document.body.classList.add('light-mode');
+                themeIcon.innerText = '🌙';
+            }
+            localStorage.setItem('mcs-theme', theme);
+        };
+
+        const checkTheme = () => {
+            const savedTheme = localStorage.getItem('mcs-theme');
+            if (savedTheme) {
+                setTheme(savedTheme);
+            } else {
+                const hour = new Date().getHours();
+                const isDay = hour >= 7 && hour < 19;
+                setTheme(isDay ? 'light' : 'dark');
+            }
+        };
+        checkTheme();
+
+        themeBtn.addEventListener('click', () => {
+            const isLight = document.body.classList.contains('light-mode');
+            setTheme(isLight ? 'dark' : 'light');
+        });
+
+        // --- Mobile Nav Logic ---
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        const links = document.querySelectorAll('.nav-links a');
+
+        mobileToggle.addEventListener('click', () => {
+            mobileToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+            document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : 'auto';
+        });
+
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // --- FAQ Accordion ---
+        document.querySelectorAll('.faq-question').forEach(q => {
+            q.addEventListener('click', () => {
+                const item = q.parentElement;
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // --- Cursor ---
+        const dot = document.getElementById('cursor-dot');
+        const outline = document.getElementById('cursor-outline');
+        let mx = 0, my = 0, ox = 0, oy = 0;
+        window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.transform = `translate(${mx}px, ${my}px)`; });
+        const cursorTick = () => { ox += (mx - ox) * 0.1; oy += (my - oy) * 0.1; outline.style.transform = `translate(${ox}px, ${oy}px)`; requestAnimationFrame(cursorTick); };
+        cursorTick();
+
+        document.querySelectorAll('a, button, .portfolio-item, .faq-question, .modern-card').forEach(el => {
+            el.addEventListener('mouseenter', () => document.body.classList.add(el.classList.contains('portfolio-item') || el.classList.contains('modern-card') ? 'cursor-view' : 'cursor-hover'));
+            el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-view', 'cursor-hover'));
+        });
+
+        // --- Progress Bar & Navbar & Parallax ---
+        const progressBar = document.getElementById('progress-bar');
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+            
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            progressBar.style.width = ((winScroll / height) * 100) + "%";
+
+            document.querySelectorAll('section').forEach(sec => {
+                const yPos = -(window.scrollY * 0.05);
+                sec.style.backgroundPositionY = yPos + 'px';
+            });
+        });
+
+        // --- Refined Intersection Observer (Re-triggering & Better Timing) ---
+        const observerOptions = {
+            threshold: 0.15, // Trigger when 15% visible
+            rootMargin: '0px 0px -50px 0px' // Slightly delayed trigger to ensure it's well in view
+        };
+
+        const observer = new IntersectionObserver(ents => {
+            ents.forEach(ent => {
+                if(ent.isIntersecting) {
+                    ent.target.classList.add('active');
+                } else {
+                    // Option: Remove to allow re-triggering on scroll up/down
+                    ent.target.classList.remove('active');
+                }
+            });
+        }, observerOptions);
+
+        // We only observe the specific reveal elements, not the whole section container,
+        // to avoid triggering children too early.
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-zoom').forEach(el => observer.observe(el));
+
+        // --- Canvas Particle System ---
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const particleCount = 70;
+
+        class Particle {
+            constructor() {
+                this.init();
+            }
+            init() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.5 + 0.5;
+                this.speedX = Math.random() * 0.8 - 0.4;
+                this.speedY = Math.random() * 0.8 - 0.4;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0; else if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0; else if (this.y < 0) this.y = canvas.height;
+
+                const dx = mx - this.x;
+                const dy = my - this.y;
+                const distance = Math.sqrt(dx*dx + dy*dy);
+                if (distance < 150) {
+                    this.x -= dx / 50;
+                    this.y -= dy / 50;
+                }
+            }
+            draw() {
+                ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--primary') || '#00F0FF';
+                ctx.globalAlpha = 0.2;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        const initParticles = () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+        };
+
+        const animateParticles = () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, i) => {
+                p.update();
+                p.draw();
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = p.x - particles[j].x;
+                    const dy = p.y - particles[j].y;
+                    const dist = Math.sqrt(dx*dx + dy*dy);
+                    if (dist < 120) {
+                        ctx.strokeStyle = getComputedStyle(document.body).getPropertyValue('--primary') || '#00F0FF';
+                        ctx.globalAlpha = 0.05;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(animateParticles);
+        };
+
+        window.addEventListener('resize', initParticles);
+        initParticles();
+        animateParticles();
+
+        // --- Magnetic Effect ---
+        document.querySelectorAll('.magnetic').forEach(el => {
+            el.addEventListener('mousemove', e => {
+                const r = el.getBoundingClientRect();
+                el.style.transform = `translate(${(e.clientX - r.left - r.width/2)*0.3}px, ${(e.clientY - r.top - r.height/2)*0.3}px)`;
+            });
+            el.addEventListener('mouseleave', () => el.style.transform = 'translate(0,0)');
+        });
+
+        // --- Stats Counter ---
+        const sObs = new IntersectionObserver(ents => {
+            ents.forEach(ent => {
+                if(ent.isIntersecting) {
+                    const t = +ent.target.dataset.target; let c = 0;
+                    const upd = () => { if(c < t) { c += t/50; ent.target.innerText = Math.ceil(c); setTimeout(upd, 20); } else ent.target.innerText = t; };
+                    upd(); sObs.unobserve(ent.target);
+                }
+            });
+        }, { threshold: 1 });
+        document.querySelectorAll('.stat-num').forEach(s => sObs.observe(s));
+
+        // --- Enhanced Modal System ---
+        const m = document.getElementById('modal');
+        const pData = {
+            bank: { t: "Secure Bank OS", challenge: "Sécuriser les flux d'une banque face à une hausse de 400% des attaques.", sol: ["SOC managé", "Zero-Trust", "Chiffrement AES-256"], res: ["Zéro intrusion", "Temps incident -80%", "PCI-DSS"], i: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1000", impact: "Protéger 10M de comptes.", tags: ["Cisco", "Palo Alto", "Cyber"] },
+            gov: { t: "National Cloud", challenge: "Migration d'État vers une infra souveraine.", sol: ["Cloud Hybride", "Virtualisation VMware", "Backup géo-redondant"], res: ["99.99% Up-time", "-30% coûts infra", "Interopérabilité"], i: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1000", impact: "Modernisation pour 25M de citoyens.", tags: ["VMware", "Azure", "Sovereignty"] },
+            oil: { t: "Oil Monitoring", challenge: "Supervision d'oléoducs sur 1000km.", sol: ["Capteurs IoT", "Transmission Satellite", "Analyse Prédictive"], res: ["Fuites en <2min", "-15% de pertes", "Automatisation"], i: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1000", impact: "Sécurisation stratégique énergétique.", tags: ["IoT", "Edge", "Satellite"] },
+            network: { t: "Architecture Réseau", challenge: "Connectivité obsolète limitant la croissance.", sol: ["Switching Core", "Optimisation WAN", "Redondance BGP"], res: ["Zéro Downtime", "+500% Bande Passante", "Scalabilité"], i: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&q=80&w=1000", impact: "Performance réseau multipliée par 5.", tags: ["Aruba", "Cisco", "SD-WAN"] },
+            cyber: { t: "Cybersécurité", challenge: "Vulnérabilités critiques non détectées.", sol: ["Pentest complet", "EDR Next-Gen", "Formation Staff"], res: ["Risques réduits de 95%", "Réponse incident instantanée", "Conformité totale"], i: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1000", impact: "Protection totale des actifs numériques.", tags: ["Pentest", "SOC", "Zero-Trust"] },
+            cloud: { t: "Services Cloud", challenge: "Coûts infra explosifs et rigidité.", sol: ["Architecture Serverless", "Kubernetes", "FinOps Optimization"], res: ["-40% sur la facture cloud", "Déploiement 10x plus rapide", "Elasticité"], i: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1000", impact: "Agilité business totale.", tags: ["AWS", "Azure", "DevOps"] },
+            audit: { t: "Audit IT", challenge: "Gouvernance IT floue et risques légaux.", sol: ["Audit ISO 27001", "Analyse de maturité ITIL", "Plan de remédiation"], res: ["Certification obtenue", "Roadmap IT sur 3 ans", "Gouvernance renforcée"], i: "https://images.unsplash.com/photo-1454165833767-027ffea9e78b?auto=format&fit=crop&q=80&w=1000", impact: "Alignement IT-Business à 100%.", tags: ["ISO", "ITIL", "GRC"] },
+            dev: { t: "Dev Spécialisé", challenge: "Processus manuels lents et erreurs.", sol: ["App Mobile Native", "Integration ERP", "Microservices"], res: ["Productivité +60%", "Expérience client améliorée", "Maintenance simplifiée"], i: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=1000", impact: "Automatisation de 90% des flux métiers.", tags: ["React", "Python", "Microservices"] },
+            consulting: { t: "Conseil Stratégique", challenge: "Manque de vision technologique long terme.", sol: ["Schéma Directeur", "Accompagnement CTO", "Veille Tech"], res: ["Vision claire à 5 ans", "Optimisation CAPEX/OPEX", "Innovation continue"], i: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&q=80&w=1000", impact: "Direction technologique assurée.", tags: ["Vision", "Strategy", "Transformation"] }
+        };
+
+        window.openModal = (id) => {
+            const d = pData[id];
+            document.getElementById('modal-img').src = d.i;
+            document.getElementById('modal-title').innerText = d.t;
+            document.getElementById('modal-challenge').innerText = d.challenge;
+            document.getElementById('modal-impact').innerText = d.impact;
+            document.getElementById('modal-tags').innerHTML = d.tags.map(t => `<span style="padding: 6px 16px; border: 1px solid var(--primary); border-radius: 50px; font-size: 12px; color: var(--primary); font-weight: 600;">${t}</span>`).join('');
+            document.getElementById('modal-solution-list').innerHTML = d.sol.map(s => `<li>${s}</li>`).join('');
+            document.getElementById('modal-result-list').innerHTML = d.res.map(r => `<li>${r}</li>`).join('');
+            m.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        };
+
+        window.closeModal = () => { m.classList.remove('active'); document.body.style.overflow = 'auto'; };
+    </script>
+</body>
+</html>
